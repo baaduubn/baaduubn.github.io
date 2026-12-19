@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap');
+
 body {
-  font-family: "Open Sans", Arial, sans-serif;
+  font-family: 'Bahnschrift Condensed', 'Bahnschrift', Arial, sans-serif;
   min-height: 100vh;
   background-color: #ffffff;
   color: #ffffff;
@@ -11,12 +13,13 @@ body {
     padding: 0;
     background-color: #F5F7FA; /* Light grey background */
     color: #333333; /* Darker grey font color */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font family */
+    font-family: 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font family */
 }
 body, html {
     overflow-x: hidden;
 }
 header {
+    font-family: 'Oswald', 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 20px;
     background-color: #283a55; /* Dark background */
@@ -39,7 +42,7 @@ nav {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 .navbar a:hover {
     text-decoration: underline;
@@ -166,6 +169,7 @@ main {
     margin-right: 2px;
 }
 footer {
+    font-family: 'Oswald', 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin-top: 40px;
     padding: 20px;
     background-color: #283a55;
