@@ -78,7 +78,9 @@
         const menuToggle = document.querySelector('.menu-toggle');
         if (menuToggle) {
           menuToggle.addEventListener('click', function() {
-            document.querySelector('.navbar').classList.toggle('open');
+            const navbar = document.querySelector('.navbar');
+            const isOpen = navbar.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
           });
         }
       });

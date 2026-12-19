@@ -1,158 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div id="header-placeholder"></div>
-
-    <main>
-        <h1 style="padding-left: 200px; padding-right: 200px;">TOP GAMES</h1>
-        <div class="row">
-            <!-- Top games will be rendered here by JS -->
-        </div>
-        <h1 style="padding-left: 200px; padding-right: 200px;">ALL GAMES</h1>
-        <div class="long-box-links" id="all-games"></div>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2025 SUPERGEM. All rights reserved.</p>
-    </footer>
-    <script>
-// Load header.html into #header-placeholder
-fetch('header.html')
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.text();
-    })
-    .then(html => {
-        document.getElementById('header-placeholder').innerHTML = html;
-        // Re-attach menu toggle JS if needed
-        const menuToggle = document.querySelector('.menu-toggle');
-        if (menuToggle) {
-            menuToggle.addEventListener('click', function() {
-                document.querySelector('.navbar').classList.toggle('open');
-            });
-        }
-    })
-    .catch(error => {
-        console.error('Error loading header:', error);
-        document.getElementById('header-placeholder').innerHTML = '<div style="color:red;">Header failed to load.</div>';
-    });
-
-const topGames = [
-    {
-        id: "top2",
-        name: "Merge and Fire",
-        img: "images/mergeandfire.png",
-        downloads: "5k+ downloads",
-        android: "https://play.google.com/store/apps/details?id=com.MangasGames.Mergeandfire",
-        ios: "https://apps.apple.com/us/app/6459738321"
-    },
-    {
-        id: "top3",
-        name: "Paper Please",
-        img: "images/PaperPlease.png",
-        downloads: "1k+ downloads",
-        android: "https://play.google.com/store/apps/details?id=com.SuperGem.PaperPlease",
-        ios: "https://apps.apple.com/us/app/6670699846"
-    },
-    {
-        id: "top4",
-        name: "Stealth Master",
-        img: "images/Stealthmaster.png",
-        downloads: "100+ downloads",
-        android: "https://play.google.com/store/apps/details?id=com.SUPERGEM.Stealthmaster",
-        ios: null
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPER GEM — Independent Hyper-Casual Game Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            gem: { 50: '#f0f9ff', 100: '#e0f2fe', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+            charcoal: '#0F172A',
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            phone: '0 30px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15,23,42,0.06)',
+            'btn-gem': '0 12px 24px -6px rgba(14, 165, 233, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: #fff;
+      color: #0f172a;
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
     }
-];
 
-function isiPhone() {
-    return /iPhone|iPod|Macintosh/i.test(navigator.userAgent);
-}
+    .hero-glow {
+      background:
+        radial-gradient(circle at 88% 22%, rgba(236, 72, 153, 0.14), transparent 42%),
+        radial-gradient(circle at 75% 58%, rgba(14, 165, 233, 0.16), transparent 48%),
+        radial-gradient(circle at 12% 80%, rgba(56, 189, 248, 0.1), transparent 40%),
+        #fff;
+    }
 
-function renderTopGames() {
-    const row = document.querySelector('.row');
-    row.innerHTML = '';
-    topGames.forEach(game => {
-        const isIOS = isiPhone();
-        let storeLink = isIOS ? game.ios : game.android;
-        // If the preferred link is missing/null, use the other one
-        if (!storeLink) {
-            storeLink = isIOS ? game.android : game.ios;
+    .text-gem-gradient {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes float-center {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes float-left {
+      0%, 100% { transform: rotate(-12deg) translateY(0); }
+      50% { transform: rotate(-12deg) translateY(-7px); }
+    }
+
+    @keyframes float-right {
+      0%, 100% { transform: rotate(12deg) translateY(0); }
+      50% { transform: rotate(12deg) translateY(-8px); }
+    }
+
+    .animate-float-center { animation: float-center 5.5s ease-in-out infinite; }
+    .animate-float-left { animation: float-left 6.2s ease-in-out infinite; }
+    .animate-float-right { animation: float-right 6.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gem-100 selection:text-gem-700">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-100 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="group flex items-center gap-3" aria-label="SUPER GEM home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600 shadow-md shadow-sky-200 transition-transform group-hover:scale-105">
+          <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4.5 9.5L12 22L19.5 9.5L12 2ZM12 4.6L16.7 9.3H7.3L12 4.6ZM7.2 11.1H16.8L12 19L7.2 11.1Z"/>
+          </svg>
+        </span>
+        <span class="font-display text-xl font-extrabold tracking-tight text-slate-900">SUPER GEM</span>
+      </a>
+
+      <nav class="hidden items-center gap-9 text-sm font-medium text-slate-600 md:flex" aria-label="Main navigation">
+        <a href="#games" class="transition-colors hover:text-slate-900">Games</a>
+        <a href="#studio" class="transition-colors hover:text-slate-900">Studio</a>
+        <a href="#contact" class="transition-colors hover:text-slate-900">Contact</a>
+        <a href="privacy.html" class="transition-colors hover:text-slate-900">Privacy</a>
+      </nav>
+
+      <a href="#contact" class="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800">
+        Work with us
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-glow relative overflow-hidden pb-20 pt-12 lg:pb-28 lg:pt-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <div class="z-10 space-y-7 text-left lg:col-span-6">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-sky-500"></span>
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">Independent Hyper-Casual Studio</span>
+            </div>
+
+            <h1 class="font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.035em] text-slate-900 sm:text-6xl xl:text-[74px]">
+              Games you<br>can’t put<br><span class="text-gem-gradient">down.</span>
+            </h1>
+
+            <p class="max-w-lg text-lg font-normal leading-relaxed text-slate-600 sm:text-xl">
+              One mechanic. Sixty seconds. We prototype, test and ship hyper-casual mobile games people replay until the battery dies.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#games" class="rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-8 py-4 font-semibold text-white shadow-btn-gem transition-all hover:-translate-y-0.5 hover:from-sky-400 hover:to-blue-500">
+                See our games
+              </a>
+              <a href="#contact" class="rounded-full border border-slate-200 bg-white px-8 py-4 font-semibold text-slate-900 transition-all hover:border-slate-300 hover:bg-slate-50">
+                Work with us
+              </a>
+            </div>
+
+            <div class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-slate-200/80 pt-8 sm:gap-6">
+              <div>
+                <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Installs</p>
+                <p class="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">6.1K+</p>
+              </div>
+              <div>
+                <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Titles</p>
+                <p class="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">4</p>
+              </div>
+              <div>
+                <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Avg Rating</p>
+                <p class="flex items-center gap-1 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">4.6 <span class="text-xl text-amber-400 sm:text-2xl">★</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative mx-auto flex h-[390px] w-full max-w-lg select-none items-center justify-center sm:h-[500px] lg:col-span-6">
+            <a id="hero-paper" class="animate-float-left absolute left-1/2 z-10 -ml-[132px] h-[280px] w-[140px] overflow-hidden rounded-[30px] bg-slate-900 p-2 shadow-phone transition-all hover:z-30 sm:-ml-[237px] sm:h-[370px] sm:w-[185px]" target="_blank" rel="noopener noreferrer" aria-label="Get Paper Please">
+              <img src="images/PaperPlease.png" alt="Paper Please game" class="h-full w-full rounded-[23px] object-cover">
+            </a>
+            <a id="hero-stealth" class="animate-float-right absolute left-1/2 z-10 ml-[-10px] h-[280px] w-[140px] overflow-hidden rounded-[30px] bg-slate-900 p-2 shadow-phone transition-all hover:z-30 sm:ml-[52px] sm:h-[370px] sm:w-[185px]" target="_blank" rel="noopener noreferrer" aria-label="Get Stealth Master">
+              <img src="images/Stealthmaster.png" alt="Stealth Master game" class="h-full w-full rounded-[23px] object-cover">
+            </a>
+            <a id="hero-merge" class="animate-float-center relative z-20 h-[340px] w-[170px] overflow-hidden rounded-[36px] bg-slate-900 p-2.5 shadow-phone sm:h-[450px] sm:w-[225px]" target="_blank" rel="noopener noreferrer" aria-label="Get Merge and Fire">
+              <img src="images/mergeandfire.png" alt="Merge and Fire game" class="h-full w-full rounded-[28px] object-cover">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="border-t border-slate-100 bg-slate-50/70 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="mb-3 inline-block rounded-full bg-sky-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">Featured Hits</span>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Top Games</h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-600 sm:text-base">Our most played hyper-casual titles designed for instant fun and snappy one-thumb gameplay.</p>
+        </div>
+        <div id="featuredGames" class="grid grid-cols-1 gap-7 md:grid-cols-3" aria-live="polite"></div>
+
+        <div class="mt-20">
+          <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h3 class="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">All Games Archive</h3>
+            <div id="filterTabs" class="flex w-fit max-w-full flex-wrap gap-1.5 rounded-full border border-slate-200 bg-white p-1.5 shadow-sm" aria-label="Filter games"></div>
+          </div>
+          <div id="archiveGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
+            <p class="text-sm text-slate-500">Loading games…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="border-t border-slate-100 bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto mb-14 max-w-2xl text-center">
+          <span class="mb-3 inline-block rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-700">How We Build</span>
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Built for speed, tuned for fun.</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <article class="rounded-3xl border border-slate-100 bg-slate-50 p-8 transition-colors hover:border-sky-200">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-2xl text-sky-600">⚡</div>
+            <h3 class="mb-2 font-display text-xl font-bold text-slate-900">Prototype fast</h3>
+            <p class="text-sm leading-relaxed text-slate-600">We test bold core mechanics in days, keeping only the ideas that feel immediately gratifying in the first five seconds.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-100 bg-slate-50 p-8 transition-colors hover:border-sky-200">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-2xl text-blue-600">📊</div>
+            <h3 class="mb-2 font-display text-xl font-bold text-slate-900">Test with players</h3>
+            <p class="text-sm leading-relaxed text-slate-600">Real player feedback drives every tweak—from thumb ergonomics and level pacing to crisp visual feedback.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-100 bg-slate-50 p-8 transition-colors hover:border-sky-200">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-2xl text-indigo-600">💎</div>
+            <h3 class="mb-2 font-display text-xl font-bold text-slate-900">Polish to perfection</h3>
+            <p class="text-sm leading-relaxed text-slate-600">Juicy particles, satisfying sound design, and smooth 60fps performance turn simple ideas into memorable hits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="border-t border-slate-200/80 bg-slate-50 py-14">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-5 sm:px-8 md:flex-row">
+      <div class="flex flex-col items-center gap-2 md:items-start">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600">
+            <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4.5 9.5L12 22L19.5 9.5L12 2Z"/></svg>
+          </span>
+          <span class="font-display text-lg font-extrabold text-slate-900">SUPER GEM</span>
+        </div>
+        <p class="text-sm text-slate-500">© 2026 SUPER GEM Studio. All rights reserved.</p>
+      </div>
+      <div class="flex flex-col items-center gap-5 text-sm font-medium text-slate-600 sm:flex-row">
+        <a href="mailto:contact@supergem.studio" class="transition-colors hover:text-sky-600">contact@supergem.studio</a>
+        <a href="privacy.html" class="transition-colors hover:text-sky-600">Privacy</a>
+        <a href="add-edit.html" class="transition-colors hover:text-sky-600">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topGames = [
+      {
+        id: 'merge-and-fire',
+        name: 'Merge and Fire',
+        genre: 'Action',
+        rating: '4.8',
+        downloads: '5K+ downloads',
+        img: 'images/mergeandfire.png',
+        android: 'https://play.google.com/store/apps/details?id=com.MangasGames.Mergeandfire',
+        ios: 'https://apps.apple.com/us/app/6459738321',
+        description: 'Merge matching ammo and upgrade your firepower on the fly.',
+      },
+      {
+        id: 'paper-please',
+        name: 'Paper Please',
+        genre: 'Action',
+        rating: '4.5',
+        downloads: '1K+ downloads',
+        img: 'images/PaperPlease.png',
+        android: 'https://play.google.com/store/apps/details?id=com.SuperGem.PaperPlease',
+        ios: 'https://apps.apple.com/us/app/6670699846',
+        description: 'Dash, dodge, and deliver the roll just in time.',
+      },
+      {
+        id: 'stealth-master',
+        name: 'Stealth Master',
+        genre: 'Puzzle',
+        rating: '4.7',
+        downloads: '100+ downloads',
+        img: 'images/Stealthmaster.png',
+        android: 'https://play.google.com/store/apps/details?id=com.SUPERGEM.Stealthmaster',
+        ios: null,
+        description: 'Sneak past guards, grab the loot, and slip out unseen.',
+      },
+    ];
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    let archiveGames = [];
+    let activeFilter = 'all';
+
+    function getStoreUrl(game) {
+      const preferred = isIOS ? game.ios : game.android;
+      const fallback = isIOS ? game.android : game.ios;
+      const value = preferred || fallback;
+      if (!value) return null;
+
+      try {
+        const url = new URL(value, window.location.href);
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function renderFeaturedGames() {
+      const container = document.getElementById('featuredGames');
+      container.replaceChildren();
+
+      topGames.forEach((game) => {
+        const card = document.createElement('article');
+        card.className = 'group flex flex-col rounded-3xl border border-slate-100 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl';
+
+        const imageArea = document.createElement('div');
+        imageArea.className = 'relative mb-5 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-100 to-blue-100';
+        const image = document.createElement('img');
+        image.src = game.img;
+        image.alt = game.name;
+        image.className = 'h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105';
+        imageArea.append(image);
+
+        const genre = document.createElement('span');
+        genre.className = 'absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-slate-900 shadow-sm backdrop-blur';
+        genre.textContent = game.genre;
+        imageArea.append(genre);
+
+        const details = document.createElement('div');
+        details.className = 'flex flex-1 flex-col px-2 pb-2';
+        const titleRow = document.createElement('div');
+        titleRow.className = 'mb-1 flex items-start justify-between gap-2';
+        const title = document.createElement('h3');
+        title.className = 'font-display text-xl font-bold text-slate-900';
+        title.textContent = game.name;
+        const rating = document.createElement('span');
+        rating.className = 'inline-flex items-center gap-1 rounded-full border border-amber-100 bg-amber-50 px-2.5 py-0.5 text-sm font-bold text-slate-900';
+        rating.innerHTML = '<span class="text-amber-400" aria-hidden="true">★</span>';
+        rating.append(document.createTextNode(` ${game.rating}`));
+        titleRow.append(title, rating);
+
+        const summary = document.createElement('p');
+        summary.className = 'mb-5 text-sm text-slate-500';
+        summary.textContent = `${game.downloads} • ${game.genre}`;
+        const storeUrl = getStoreUrl(game);
+        const action = document.createElement(storeUrl ? 'a' : 'span');
+        action.className = `mt-auto block w-full rounded-2xl py-3 text-center text-sm font-semibold ${storeUrl ? 'bg-slate-900 text-white transition-colors hover:bg-sky-600' : 'bg-slate-100 text-slate-500'}`;
+        action.textContent = storeUrl ? 'Get the game' : 'Store link unavailable';
+        if (storeUrl) {
+          action.href = storeUrl;
+          action.target = '_blank';
+          action.rel = 'noopener noreferrer';
         }
-        const a = document.createElement('a');
-        a.id = game.id;
-        a.href = storeLink;
-        a.innerHTML = `
-            <img src="${game.img}" alt="${game.name}">
-            <h3>${game.name}</h3>
-            <p>${game.downloads}</p>
-        `;
-        const div = document.createElement('div');
-        div.className = 'column';
-        div.appendChild(a);
-        row.appendChild(div);
-    });
-}
 
-// Fetch game data from SheetDB.io API
-function fetchSheetDBData() {
-    const url = 'https://sheetdb.io/api/v1/1rkz907ehzww4';
-    fetch(url)
-        .then(response => response.json())
-        .then(games => {
-            console.log('Fetched games data:', games);
-             games.sort((a, b) => parseInt(b.id) - parseInt(a.id));
-            const container = document.getElementById('all-games');
-            container.innerHTML = '';
-            if (!Array.isArray(games) || games.length === 0) {
-                container.innerHTML = '<p style="color:red">No game data found. Check your SheetDB.io sheet and column names.</p>';
-                return;
-            }
-            games.forEach(game => {
-                // Detect system
-                const isIOS = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-                let storeLink = isIOS ? game.ios : game.android;
-                if (!storeLink) {
-                    storeLink = isIOS ? game.android : game.ios;
-                }
-                container.innerHTML += `
-                    <div class="long-box">
-                        <a href="${storeLink}" target="_blank">
-                            <img src="${game.img}" alt="App Icon">
-                            <div>
-                                <h3>${game.name}</h3>
-                                <p>${game.genre}</p>
-                                <div class="star-rating">
-                                    <img src="images/star.png" alt="Star">
-                                    <p>${game.rating !== null ? game.rating : ''}</p>
-                                </div>
-                            </div>
-                        <script>
-                    </div>
-                `;
-            });
-        })
-        .catch(error => {
-            console.error('Error loading SheetDB.io:', error);
-            const container = document.getElementById('all-games');
-            container.innerHTML = `<p style='color:red'>Error loading SheetDB.io: ${error.message}</p>`;
+        details.append(titleRow, summary, action);
+        card.append(imageArea, details);
+        container.append(card);
+      });
+
+      const heroLinks = [
+        ['hero-merge', topGames[0]],
+        ['hero-paper', topGames[1]],
+        ['hero-stealth', topGames[2]],
+      ];
+      heroLinks.forEach(([id, game]) => {
+        const link = document.getElementById(id);
+        const url = getStoreUrl(game);
+        if (url) link.href = url;
+        else link.removeAttribute('href');
+      });
+    }
+
+    function renderFilters() {
+      const tabs = document.getElementById('filterTabs');
+      const genres = [...new Set(archiveGames.map((game) => String(game.genre || '').trim()).filter(Boolean))].sort();
+      const filters = ['all', ...genres];
+      tabs.replaceChildren();
+
+      filters.forEach((filter) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.filter = filter;
+        button.textContent = filter === 'all' ? 'All' : filter;
+        button.setAttribute('aria-pressed', String(activeFilter === filter));
+        button.className = `rounded-full px-4 py-2 text-sm font-semibold transition-all ${activeFilter === filter ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}`;
+        button.addEventListener('click', () => {
+          activeFilter = filter;
+          renderFilters();
+          renderArchive();
         });
-}
+        tabs.append(button);
+      });
+    }
 
-window.onload = function() {
-    renderTopGames();
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      const games = activeFilter === 'all'
+        ? archiveGames
+        : archiveGames.filter((game) => String(game.genre || '').trim() === activeFilter);
+      grid.replaceChildren();
+
+      if (games.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-sm text-slate-500';
+        empty.textContent = 'No games found in this category.';
+        grid.append(empty);
+        return;
+      }
+
+      games.forEach((game) => {
+        const storeUrl = getStoreUrl(game);
+        const card = document.createElement(storeUrl ? 'a' : 'article');
+        card.className = 'flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg';
+        if (storeUrl) {
+          card.href = storeUrl;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
+
+        const image = document.createElement('img');
+        image.src = game.img || 'images/supergem.png';
+        image.alt = '';
+        image.className = 'h-16 w-16 shrink-0 rounded-2xl object-cover';
+        const details = document.createElement('div');
+        details.className = 'min-w-0';
+        const title = document.createElement('h4');
+        title.className = 'truncate font-display font-bold text-slate-900';
+        title.textContent = game.name || 'Untitled game';
+        const genre = document.createElement('p');
+        genre.className = 'mb-1 text-xs text-slate-500';
+        genre.textContent = game.genre || 'Game';
+        const rating = document.createElement('span');
+        rating.className = 'inline-flex items-center gap-1 text-xs font-bold text-slate-800';
+        rating.innerHTML = '<span class="text-amber-400" aria-hidden="true">★</span>';
+        if (game.rating !== null && game.rating !== undefined && game.rating !== '') {
+          rating.append(document.createTextNode(` ${game.rating}`));
+        }
+        details.append(title, genre, rating);
+        card.append(image, details);
+        grid.append(card);
+      });
+    }
+
+    async function fetchSheetDBData() {
+      const grid = document.getElementById('archiveGrid');
+      try {
+        const response = await fetch('https://sheetdb.io/api/v1/1rkz907ehzww4');
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        const games = await response.json();
+        if (!Array.isArray(games)) throw new Error('The games service returned an invalid response.');
+
+        archiveGames = games
+          .filter((game) => game && typeof game === 'object')
+          .sort((a, b) => (parseInt(b.id, 10) || 0) - (parseInt(a.id, 10) || 0));
+        activeFilter = 'all';
+        renderFilters();
+        renderArchive();
+      } catch (error) {
+        console.error('Error loading games:', error);
+        grid.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'text-sm text-red-600';
+        message.textContent = 'Games could not be loaded. Please try again later.';
+        grid.append(message);
+      }
+    }
+
+    renderFeaturedGames();
     fetchSheetDBData();
-};
-    </script>
-
-
+  </script>
 </body>
 </html>
