@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About & Contact | SUPERGEM</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <script src="header.js" defer></script>
     <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 </head>
 <body>
@@ -71,19 +73,6 @@
           document.getElementById('form-message').style.color = '#dc3545';
         });
     });
-    fetch('header.html')
-      .then(response => response.text())
-      .then(html => {
-        document.getElementById('header-placeholder').innerHTML = html;
-        const menuToggle = document.querySelector('.menu-toggle');
-        if (menuToggle) {
-          menuToggle.addEventListener('click', function() {
-            const navbar = document.querySelector('.navbar');
-            const isOpen = navbar.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', isOpen);
-          });
-        }
-      });
     fetch('footer.html')
       .then(response => {
         if (!response.ok) {

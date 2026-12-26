@@ -3,13 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About We</title>
+    <title>Privacy Policy — SUPER GEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <script src="header.js" defer></script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-<div style="max-width: 1000px; margin: 40px auto; padding: 32px;">
-    <h1 style="margin: 0 0 16px 0; font: 32px Helvetica; color: #222;"><b>Privacy Policy</b></h1>
+<main class="mx-auto min-h-[55vh] max-w-7xl px-4 sm:px-8">
+<div class="policy-page mx-auto my-12 max-w-5xl rounded-3xl border border-slate-100 bg-white p-6 shadow-soft sm:p-10">
+    <h1 class="mb-8 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"><b>Privacy Policy</b></h1>
     <p>Supergem LLC builds Ad-supported mobile game apps. This SERVICE is provided by Supergem LLC at no cost and is intended for use as is.</p>
     <p>This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.</p>
     <p>If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.</p>
@@ -74,23 +97,9 @@
     <h3><b>Contact Us</b></h3>
     <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at <b>baaduubn@gmail.com</b>.</p>
 </div>
+</main>
 <div id="footer-placeholder"></div>
     <script>
-    // Load header.html into #header-placeholder
-    fetch('header.html')
-        .then(response => response.text())
-        .then(html => {
-            document.getElementById('header-placeholder').innerHTML = html;
-            // Re-attach menu toggle JS if needed
-            const menuToggle = document.querySelector('.menu-toggle');
-            if (menuToggle) {
-                menuToggle.addEventListener('click', function() {
-                    const navbar = document.querySelector('.navbar');
-                    const isOpen = navbar.classList.toggle('open');
-                    menuToggle.setAttribute('aria-expanded', isOpen);
-                });
-            }
-        });
     // Load footer.html into #footer-placeholder
     fetch('footer.html')
         .then(response => {

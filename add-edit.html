@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add/Edit Game Data</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <script src="header.js" defer></script>
     <style>
         body { background: #f0f0f0; font-family: 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         .main-flex {
@@ -49,7 +51,7 @@
 </head>
     <body>
     <div id="header-placeholder"></div>
-    <div id="password-overlay" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(240,240,240,0.98);z-index:9999;display:flex;align-items:center;justify-content:center;">
+    <div id="password-overlay" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(240,240,240,0.98);z-index:99;display:flex;align-items:center;justify-content:center;">
         <div style="background:#fff;padding:40px 30px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.1);text-align:center;">
             <h2>Admin Access</h2>
             <input type="password" id="adminPassword" placeholder="Enter password" style="padding:10px;width:80%;margin-bottom:20px;border-radius:5px;border:1px solid #ccc;">
@@ -289,20 +291,5 @@
     // Initial load
     loadGames();
     </script>
-<script>
-    fetch('header.html')
-        .then(response => response.text())
-        .then(html => {
-            document.getElementById('header-placeholder').innerHTML = html;
-            const menuToggle = document.querySelector('.menu-toggle');
-            if (menuToggle) {
-                menuToggle.addEventListener('click', function() {
-                    const navbar = document.querySelector('.navbar');
-                    const isOpen = navbar.classList.toggle('open');
-                    menuToggle.setAttribute('aria-expanded', isOpen);
-                });
-            }
-        });
-</script>
 </body>
 </html>

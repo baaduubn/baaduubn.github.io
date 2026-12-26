@@ -3,71 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About We</title>
+    <title>About SUPER GEM — Mongolian Indie Game Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'btn-gem': '0 12px 24px -6px rgba(14, 165, 233, 0.45)',
+                    },
+                },
+            },
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <script src="header.js" defer></script>
+    <style>
+        main.about-page {
+            padding: 0;
+        }
+        .about-page .studio-hero {
+            background: radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.12), transparent 38%),
+                        radial-gradient(circle at 65% 70%, rgba(14, 165, 233, 0.14), transparent 45%),
+                        #fff;
+        }
+        .about-page .studio-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased">
     <div id="header-placeholder"></div>
-    <main>
-        <section class="about-section">
-            <h1 class="about-title">About SUPERGEM</h1>
-            <p class="about-intro">
-                Welcome to <span style="color:#43b0c6;font-weight:600;">SUPERGEM</span> – where imagination meets innovation.<br>
-                For the past five years, we’ve been dedicated to creating memorable gaming experiences that captivate and entertain. Our team of talented developers, artists, and designers is united by a shared passion for gaming and a commitment to excellence.
-            </p>
-            <div class="about-section">
-                <h2>Our Team</h2>
-                <ul class="about-list">
-                    <li><strong>Game Designers:</strong> Innovators who craft engaging stories and gameplay mechanics.</li>
-                    <li><strong>Developers:</strong> Tech wizards who bring our ideas to life with seamless programming.</li>
-                    <li><strong>Artists & Animators:</strong> Visionaries who create breathtaking visuals and animations.</li>
-                    <li><strong>Sound Engineers:</strong> Audio experts who design immersive soundscapes.</li>
-                    <li><strong>QA Testers:</strong> Perfectionists who ensure our games are polished and bug-free.</li>
-                </ul>
+    <main class="about-page">
+        <section class="studio-hero overflow-hidden border-b border-slate-100">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-28">
+                <div>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-slate-600 shadow-sm">
+                        <span class="h-2 w-2 rounded-full bg-sky-500" aria-hidden="true"></span>
+                        Mongolian indie game studio
+                    </span>
+                    <h1 class="mt-7 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
+                        Made to play.<br><span class="studio-gradient">Made to stay.</span>
+                    </h1>
+                    <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+                        We’re SUPER GEM, a team of creators brought together by a love of games. From the first idea to the final polish, we make playful experiences worth coming back to.
+                    </p>
+                    <a href="index.html#games" class="mt-8 inline-flex rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-7 py-4 font-semibold text-white shadow-btn-gem transition hover:-translate-y-0.5 hover:from-sky-400 hover:to-blue-500">
+                        Explore our games <span class="ml-2" aria-hidden="true">→</span>
+                    </a>
+                </div>
+                <div class="mx-auto w-full max-w-lg rounded-[2rem] border border-white bg-white/70 p-5 shadow-soft sm:p-7">
+                    <div class="flex items-center justify-between gap-4 pb-5">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Made by SUPER GEM</p>
+                            <p class="mt-1 font-display text-lg font-bold text-slate-900">A little more play.</p>
+                        </div>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-sky-100 text-lg text-sky-600" aria-hidden="true">✦</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <img src="images/mergeandfire.png" alt="Merge and Fire" class="aspect-square w-full rounded-2xl object-cover">
+                        <img src="images/PaperPlease.png" alt="Paper Please" class="aspect-square w-full rounded-2xl object-cover">
+                        <img src="images/Stealthmaster.png" alt="Stealth Master" class="aspect-square w-full rounded-2xl object-cover">
+                    </div>
+                    <p class="mt-5 text-sm leading-relaxed text-slate-500">Different worlds, one shared passion for making games fun.</p>
+                </div>
             </div>
-            <div class="about-section">
-                <h2>Our Journey</h2>
-                <p>
-                    Over the past five years, we’ve grown from a small group of enthusiasts to a professional game development studio.
-                </p>
-                <ul class="about-list">
-                    <li>Innovative Gameplay: Fresh mechanics and engaging challenges.</li>
-                    <li>Stunning Graphics: Beautifully designed worlds and characters.</li>
-                    <li>Compelling Storyline: A narrative that keeps players hooked from start to finish.</li>
-                </ul>
+        </section>
+
+        <section class="border-b border-slate-100 bg-white py-20 lg:py-24">
+            <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <span class="inline-block rounded-full bg-sky-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-700">Our story</span>
+                    <h2 class="mt-4 max-w-md font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Big ideas start with a simple spark.</h2>
+                </div>
+                <div class="space-y-5 text-lg leading-relaxed text-slate-600">
+                    <p>We’ve grown from a small group of enthusiasts into a game development studio, united by curiosity, creativity, and a commitment to making memorable experiences.</p>
+                    <p>We love exploring fresh mechanics, building colorful worlds, and finding the details that make a game feel just right.</p>
+                </div>
             </div>
-            <div class="about-section">
-                <h2>Our Vision</h2>
-                <p>
-                    We believe that games are more than just entertainment – they are a form of art and a means of connecting people. Our vision is to create games that not only entertain but also inspire and leave a lasting impact on players. We are committed to pushing the boundaries of what’s possible in gaming and constantly exploring new ideas and technologies.
-                </p>
+        </section>
+
+        <section class="bg-slate-50 py-20 lg:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="mb-10 max-w-2xl">
+                    <span class="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-700">Our team</span>
+                    <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Different talents. One team.</h2>
+                    <p class="mt-4 text-lg leading-relaxed text-slate-600">Every game comes to life through people who care about every part of the player experience.</p>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <article class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                        <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sm font-bold text-sky-700">01</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Game designers</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Crafting engaging mechanics, challenges, and stories.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                        <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-sm font-bold text-blue-700">02</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Developers</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Turning ideas into smooth, playable experiences.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                        <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-sm font-bold text-indigo-700">03</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Artists &amp; animators</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Giving our worlds their color, character, and movement.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                        <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pink-100 text-sm font-bold text-pink-700">04</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Sound engineers</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Creating the soundscapes that bring each moment to life.</p>
+                    </article>
+                    <article class="rounded-3xl border border-slate-100 bg-white p-7 shadow-sm">
+                        <span class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-sm font-bold text-amber-700">05</span>
+                        <h3 class="font-display text-lg font-bold text-slate-900">QA testers</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Helping make every game polished and ready to play.</p>
+                    </article>
+                </div>
             </div>
-            <div class="about-section">
-                <h2>Join Our Community</h2>
-                <p>
-                    We invite you to join us on our journey. Follow us on our social media channels and sign up for our newsletter to stay updated on our latest news, game releases, and exclusive content. Your support and feedback are invaluable to us, and we look forward to sharing our future creations with you.
-                </p>
-                <p style="font-weight:600;color:#4e73df;">Thank you for being a part of SUPERGEM!</p>
+        </section>
+
+        <section class="bg-white py-20 lg:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="rounded-[2rem] bg-slate-900 px-7 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:px-16">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">Our vision</span>
+                        <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Games bring people together.</h2>
+                        <p class="mt-5 text-base leading-relaxed text-slate-300">We believe games can be more than entertainment. We want to create experiences that inspire, connect, and leave a lasting impression.</p>
+                    </div>
+                    <a href="contact.html" class="mt-8 inline-flex shrink-0 rounded-full bg-white px-7 py-4 font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-sky-50 lg:mt-0">
+                        Get in touch <span class="ml-2" aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
         </section>
     </main>
     <div id="footer-placeholder"></div>
     <script>
-// Load header.html into #header-placeholder
-fetch('header.html')
-    .then(response => response.text())
-    .then(html => {
-        document.getElementById('header-placeholder').innerHTML = html;
-        // Re-attach menu toggle JS if needed
-        const menuToggle = document.querySelector('.menu-toggle');
-        if (menuToggle) {
-            menuToggle.addEventListener('click', function() {
-                const navbar = document.querySelector('.navbar');
-                const isOpen = navbar.classList.toggle('open');
-                menuToggle.setAttribute('aria-expanded', isOpen);
-            });
-        }
-    });
 // Load footer.html into #footer-placeholder
 fetch('footer.html')
     .then(response => {

@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="header.css">
+  <script src="header.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -81,29 +83,7 @@
   </style>
 </head>
 <body class="antialiased selection:bg-gem-100 selection:text-gem-700">
-  <header class="sticky top-0 z-40 w-full border-b border-slate-100 bg-white/85 backdrop-blur-md">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-      <a href="#top" class="group flex items-center gap-3" aria-label="SUPER GEM home">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600 shadow-md shadow-sky-200 transition-transform group-hover:scale-105">
-          <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L4.5 9.5L12 22L19.5 9.5L12 2ZM12 4.6L16.7 9.3H7.3L12 4.6ZM7.2 11.1H16.8L12 19L7.2 11.1Z"/>
-          </svg>
-        </span>
-        <img src="images/Supergem hypercasual icon long.png" alt="SUPERGEM Logo" class="h-8 w-auto max-w-40 object-contain sm:h-10">
-      </a>
-
-      <nav class="hidden items-center gap-9 text-sm font-medium text-slate-600 md:flex" aria-label="Main navigation">
-        <a href="#games" class="transition-colors hover:text-slate-900">Games</a>
-        <a href="#studio" class="transition-colors hover:text-slate-900">Studio</a>
-        <a href="#contact" class="transition-colors hover:text-slate-900">Contact</a>
-        <a href="privacy.html" class="transition-colors hover:text-slate-900">Privacy</a>
-      </nav>
-
-      <a href="#contact" class="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800">
-        Work with us
-      </a>
-    </div>
-  </header>
+  <div id="header-placeholder"></div>
 
   <main id="top">
     <section class="hero-glow relative overflow-hidden pb-20 pt-12 lg:pb-28 lg:pt-20">
@@ -129,9 +109,6 @@
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#games" class="rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-8 py-4 font-semibold text-white shadow-btn-gem transition-all hover:-translate-y-0.5 hover:from-sky-400 hover:to-blue-500">
                 See our games
-              </a>
-              <a href="#contact" class="rounded-full border border-slate-200 bg-white px-8 py-4 font-semibold text-slate-900 transition-all hover:border-slate-300 hover:bg-slate-50">
-                Work with us
               </a>
             </div>
 
