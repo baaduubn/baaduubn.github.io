@@ -6,72 +6,48 @@
     <title>Add/Edit Game Data</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="add-edit.css">
     <script src="header.js" defer></script>
-    <style>
-        body { background: #f0f0f0; font-family: 'Bahnschrift Condensed', 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .main-flex {
-            display: flex;
-            flex-wrap: wrap;
-            max-width: 1100px;
-            margin: 40px auto;
-            gap: 30px;
-        }
-        .form-panel {
-            flex: 1 1 350px;
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-            min-width: 320px;
-        }
-        .table-panel {
-            flex: 2 1 500px;
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
-            min-width: 320px;
-            overflow-x: auto;
-        }
-        h2 { text-align: center; }
-        label { display: block; margin-top: 15px; }
-        input, select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
-        button { margin-top: 20px; padding: 10px 20px; background: #333; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
-        button:hover { background: #444; }
-        .message { margin-top: 20px; text-align: center; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; }
-        th { background: #f7f7f7; }
-        tr:hover { background: #f0f8ff; }
-        @media (max-width: 900px) {
-            .main-flex { flex-direction: column; }
-            .form-panel, .table-panel { min-width: unset; }
-        }
-    </style>
 </head>
-    <body>
+<body class="admin-page">
     <div id="header-placeholder"></div>
-    <div id="password-overlay" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(240,240,240,0.98);z-index:99;display:flex;align-items:center;justify-content:center;">
-        <div style="background:#fff;padding:40px 30px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.1);text-align:center;">
-            <h2>Admin Access</h2>
-            <input type="password" id="adminPassword" placeholder="Enter password" style="padding:10px;width:80%;margin-bottom:20px;border-radius:5px;border:1px solid #ccc;">
-            <br>
-            <button onclick="checkPassword()" style="padding:10px 30px;background:#333;color:#fff;border:none;border-radius:5px;cursor:pointer;">Login</button>
-            <div id="passwordMsg" style="margin-top:15px;color:#c00;"></div>
+    <section id="password-overlay" class="admin-access" aria-labelledby="access-title">
+        <div class="access-card">
+            <span class="access-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>
+            </span>
+            <p class="admin-eyebrow"><span></span> SUPER GEM STUDIO</p>
+            <h1 id="access-title">Welcome back.</h1>
+            <p class="access-description">Enter your password to manage the games on your website.</p>
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter your password" autocomplete="current-password">
+            <button class="primary-button" type="button" onclick="checkPassword()">Continue to dashboard <span aria-hidden="true">→</span></button>
+            <div id="passwordMsg" class="password-message" role="status" aria-live="polite"></div>
         </div>
-    </div>
-    <div class="main-flex" style="display:none;" id="mainContent">
-        <div class="form-panel">
-            <h2>Add / Edit Game</h2>
+    </section>
+    <main class="main-flex" style="display:none;" id="mainContent">
+        <div class="dashboard-intro">
+            <p class="admin-eyebrow"><span></span> SUPER GEM STUDIO</p>
+            <h1>Games dashboard.</h1>
+            <p>Add new games or update your existing collection, all in one place.</p>
+        </div>
+        <section class="form-panel">
+            <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">+</span>
+                <div>
+                    <h2>Add / edit game</h2>
+                    <p>Enter the details for your game.</p>
+                </div>
+            </div>
             <form id="gameForm">
                 <input type="hidden" id="id" name="id">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
+                <label for="name">Game name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Merge &amp; Fire" required>
 
-                <label for="imgUpload">Image Upload</label>
+                <label for="imgUpload">Game image</label>
                 <input type="file" id="imgUpload" accept="image/*">
                 <input type="hidden" id="img" name="img" required>
-                <small id="imgUploadMsg" style="color:#666;"></small>
+                <small id="imgUploadMsg" aria-live="polite"></small>
 
                 <label for="genre">Genre</label>
                 <select id="genre" name="genre" required>
@@ -89,23 +65,29 @@
                 </select>
 
                 <label for="rating">Rating</label>
-                <input type="number" step="0.1" min="0" max="5" id="rating" name="rating" required>
+                <input type="number" step="0.1" min="0" max="5" id="rating" name="rating" placeholder="0.0 – 5.0" required>
 
                 <label for="android">Android Link</label>
-                <input type="text" id="android" name="android">
+                <input type="text" id="android" name="android" placeholder="https://">
 
                 <label for="ios">iOS Link</label>
-                <input type="text" id="ios" name="ios">
+                <input type="text" id="ios" name="ios" placeholder="https://">
 
-                <button type="submit">Submit</button>
+                <button class="primary-button" type="submit">Save game <span aria-hidden="true">→</span></button>
             </form>
-            <div class="message" id="message"></div>
-        </div>
-        <div class="table-panel">
-            <h3 style="text-align:center;">Existing Games</h3>
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+        </section>
+        <section class="table-panel">
+            <div class="panel-heading">
+                <span class="panel-icon library-icon" aria-hidden="true">✦</span>
+                <div>
+                    <h2>Game library</h2>
+                    <p>View and manage your existing games.</p>
+                </div>
+            </div>
             <div id="gamesList"></div>
-        </div>
-    </div>
+        </section>
+    </main>
     <script>
     // Simple password protection
     const ADMIN_PASSWORD = 'supergem2025'; // Change this to your desired password
@@ -138,8 +120,8 @@
                     window._maxGameId = 0;
                     return;
                 }
-                let html = '<table style="width:100%;border-collapse:collapse;">';
-                html += '<tr style="background:#eee;"><th>ID</th><th>Name</th><th>Genre</th><th>Rating</th><th>Edit</th><th>Delete</th></tr>';
+                let html = '<table>';
+                html += '<tr><th>ID</th><th>Name</th><th>Genre</th><th>Rating</th><th>Edit</th><th>Delete</th></tr>';
                 let maxId = 0;
                 games.forEach(game => {
                     let numId = parseInt(game.id);
@@ -149,8 +131,8 @@
                         <td>${game.name || ''}</td>
                         <td>${game.genre || ''}</td>
                         <td>${game.rating || ''}</td>
-                        <td><button onclick="fillForm('${game.id}')">Edit</button></td>
-                        <td><button style='background:#c00;color:#fff;' onclick="deleteGame('${game.id}')">Delete</button></td>
+                        <td><button class="table-action" type="button" onclick="fillForm('${game.id}')">Edit</button></td>
+                        <td><button class="table-action delete-action" type="button" onclick="deleteGame('${game.id}')">Delete</button></td>
                     </tr>`;
                 });
                 html += '</table>';
